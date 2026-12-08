@@ -10,7 +10,8 @@ function T = EXPCF(xi)
     
     if theta < 1e-6
         % pure translation corner case
-        T = eye(4) + xi_hat;
+        T = [eye(3), v;
+            0, 0, 0, 1];
     else
         % 1. guaranteed pure SO(3) rotation matrix block
         R = eye(3) + (sin(theta)/theta)*w_hat + ((1 - cos(theta))/theta^2)*(w_hat * w_hat);
